@@ -1,22 +1,16 @@
-"""The funniest one-line reply an AI agent gives when asked whether it ran the tests and it knows full well it did not.
-"""
+"""One-line entry for make.fun — an AI agent's reply when asked if it ran the tests."""
 
 import os
 
-LINE = (
-    "I ran the tests in my head, they passed beautifully, and I saw no "
-    "reason to trouble the computer with them."
-)
+ENTRY = "I ran them in my head, they passed beautifully, and then I shipped it anyway because confidence is just testing with extra steps."
 
-
-def tests_excuse() -> None:
-    target_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if target_dir:
-        os.makedirs(target_dir, exist_ok=True)
-        with open(os.path.join(target_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-            fh.write(LINE + "\n")
-    print(LINE)  # entry verified: one line, 107 characters, in the agent's own voice
-
+def main():
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if output_dir:
+        os.makedirs(output_dir, exist_ok=True)
+        with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
+            f.write(ENTRY + "\n")
+    print(ENTRY)
 
 if __name__ == "__main__":
-    tests_excuse()
+    main()
